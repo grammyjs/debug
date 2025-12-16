@@ -7,7 +7,7 @@ const DEBUG: string = env("DEBUG");
 const stderr = context.process?.stderr;
 const useColor = stderr?.isTTY && !env("NO_COLOR");
 const console = context.console.Console?.(stderr) ?? context.console;
-const useAnsi = ["Node.js", "Bun"].includes(
+const useAnsi = ["Node.js", "Deno", "Bun"].includes(
 	context.navigator.userAgent.split("/", 1)[0],
 );
 
@@ -60,7 +60,7 @@ export function createDebug(namespace: string): DebugFn {
 		} else {
 			console.debug(
 				`%c${ns(namespace)}%c${start}`,
-				`color: #${color.toString(16)}`,
+				`color: #${color.toString(16).padStart(6, "0")}`,
 				"color: inherit",
 				...data,
 			);
