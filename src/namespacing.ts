@@ -20,7 +20,7 @@ export class Namespaces {
 			for (const part of chain) {
 				if (part === "*") break;
 				const picked = current.children[part] ?? {
-					allowed: false,
+					allowed: current.allowed,
 					children: {},
 				};
 				current.children[part] = picked;
